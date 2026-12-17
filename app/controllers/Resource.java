@@ -663,15 +663,19 @@ public class Resource extends MyController {
 			@ApiImplicitParam(name = "data", value = "data", dataType = "file", required = true, paramType = "body") })
 	public static Promise<Result> updateData(@PathParam("pid") String pid,
 			@QueryParam("md5") String md5) {
+		play.Logger.debug("Starting Resource.updateData()");
 		return new ModifyAction().call(pid, node -> {
 			try {
+				play.Logger.debug("pid: " + pid);
 				MultipartFormData body = request().body().asMultipartFormData();
 				FilePart d = body.getFile("data");
 				if (d == null) {
+					play.Logger.debug("Missing File.");
 					return JsonMessage(new Message("Missing File.", 400));
 				}
 				String mimeType = d.getContentType();
 				String name = d.getFilename();
+				play.Logger.debug("file name: " + name);
 				try (FileInputStream content = new FileInputStream(d.getFile())) {
 					modify.updateData(pid, content, mimeType, name, md5);
 					return JsonMessage(new Message(
