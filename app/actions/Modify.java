@@ -106,16 +106,20 @@ public class Modify extends RegalAction {
 	 */
 	public String updateData(String pid, InputStream content, String mimeType,
 			String name, String md5Hash) throws IOException {
+		play.Logger.debug("BEGINN UpdateData");
 		if (content == null) {
 			throw new HttpArchiveException(406,
 					pid + " you've tried to upload an empty stream."
 							+ " This action is not supported. Use HTTP DELETE instead.");
 		}
+		play.Logger.debug("file name: " + name);
 		File tmp = File.createTempFile(name, "tmp");
 		tmp.deleteOnExit();
 		CopyUtils.copy(content, tmp);
+		play.Logger.debug("copied input stream to tmp file");
 		Node node = new Read().readNode(pid);
 		if (node != null) {
+			play.Logger.debug("Setting upload file in node");
 			node.setUploadFile(tmp.getAbsolutePath());
 			node.setFileLabel(name);
 			node.setMimeType(mimeType);
