@@ -295,7 +295,8 @@ public class FedoraFacade {
 					CopyUtils.copyToString(response.getEntityInputStream(), "utf-8");
 			node.setObjectTimestamp(Globals.dateFormat.parse(objectTimestamp));
 		} catch (Exception e) {
-			// Datenstrom "objectTimestamp" muss nicht notwendigerweise vorhanden sein.
+			// Datenstrom "objectTimestamp" muss nicht notwendigerweise vorhanden
+			// sein.
 		}
 	}
 
@@ -396,7 +397,9 @@ public class FedoraFacade {
 		// utils.updateContentModels(models);
 		node.removeRelations(REL_HAS_MODEL);
 		if (node.getUploadFile() != null) {
+			play.Logger.debug("node has upload file");
 			if (node.isManaged()) {
+				play.Logger.debug("node is managed");
 				utils.updateManagedStream(node);
 				getChecksumFromFedora(node);
 			} else {
